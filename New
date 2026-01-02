@@ -1,0 +1,29 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "👋 স্বাগতম!\n\n"
+        "🔔 Sponsored:\n"
+        "এই ওয়েবসাইটে ভিজিট করে ইনকাম করো 👉 https://example.com\n\n"
+        "কমান্ড:\n/help"
+    )
+
+async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text(
+        "ℹ️ এই বট মাঝে মাঝে স্পন্সরড এড দেখায়।\n"
+        "এগুলো দেখেই বট ফ্রি রাখা হয় 🙂"
+    )
+
+def main():
+    BOT_TOKEN = "তোমার_BOT_TOKEN"7864686349:AAFA_1ZfyYOFHN9ol41erSrQ4ezDNkckEL0
+
+    app = ApplicationBuilder().token(BOT_TOKEN).build()
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+
+    print("Bot চলছে...")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
